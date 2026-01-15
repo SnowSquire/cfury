@@ -1,0 +1,48 @@
+---
+# clangd configuration for cfury project
+# Enables proper IDE support for Windows C23 development with Clang
+
+CompileFlags:
+  Compiler: clang
+  Add:
+    # C23 standard
+    - -std=c23
+    
+    # MSVC compatibility flags
+    - -fms-extensions
+    - -fms-compatibility
+    
+    # Optimization and debug info
+    - -O3
+    - -march=native
+    
+    # xwin SDK include paths (absolute paths)
+    - -isystem.\.xwin-cache\splat\VC\Tools\MSVC\14.44.17.14\include
+    - -isystem.\.xwin-cache\splat\Windows Kits\10\Include\10.0.26100\ucrt
+    - -isystem.\.xwin-cache\splat\Windows Kits\10\Include\10.0.26100\um
+    - -isystem.\.xwin-cache\splat\Windows Kits\10\Include\10.0.26100\shared
+    
+    # Library paths for linking (validation)
+    - -L.\.xwin-cache\splat\VC\Tools\MSVC\14.44.17.14\lib\x86_64
+    - -L.\.xwin-cache\splat\Windows Kits\10\Lib\10.0.26100\ucrt\x86_64
+    - -L.\.xwin-cache\splat\Windows Kits\10\Lib\10.0.26100\um\x86_64
+    
+    # Linker flags to match CMakeLists.txt
+    - -Xlinker
+    - /NODEFAULTLIB:libcmt.lib
+    - -Xlinker
+    - /NODEFAULTLIB:libcmtd.lib
+    - -Xlinker
+    - /DEFAULTLIB:libvcruntime.lib
+
+# InlayHints for better code readability
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+
+# Completion settings
+Completion:
+  AllScopes: true
+
+
